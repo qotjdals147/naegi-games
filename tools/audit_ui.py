@@ -293,12 +293,17 @@ def main():
     ap.add_argument("--shots", default="")
     ap.add_argument("--json", default="")
     ap.add_argument("--only", default="")
+    ap.add_argument("--base", default="", help="라이브 URL로 감사할 때(예: https://naegi-games.pages.dev/)")
     args = ap.parse_args()
     shots = Path(args.shots) if args.shots else None
     if shots:
         shots.mkdir(parents=True, exist_ok=True)
 
-    httpd, base = serve(args.dir)
+    httpd = None
+    if args.base:
+        base = args.base
+    else:
+        httpd, base = serve(args.dir)
     results = []
     try:
         with sync_playwright() as pw:
@@ -318,7 +323,8 @@ def main():
                 ctx.close()
             b.close()
     finally:
-        httpd.shutdown()
+        if httpd:
+            httpd.shutdown()
 
     total = sum(len(r["text"]) + len(r["ctrl"]) + len(r.get("dots", [])) for a in results for r in a.rows)
     print("\n=== 겹침 총계:", total, "건 / 상태", sum(len(a.rows) for a in results), "개 ===")
