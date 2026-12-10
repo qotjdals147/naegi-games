@@ -1,10 +1,10 @@
 # 계산/내기 미니게임 (naegi-games)
 
-앱팩(AppPack) 스낵 시리즈 — 모임에서 오늘 계산할 사람을 정하는 6가지 미니게임.
+앱팩(AppFac) 스낵 시리즈 — 모임에서 오늘 계산할 사람을 정하는 6가지 미니게임.
 
 - 배포: https://naegi-games.pages.dev (Cloudflare Pages, 앱팩 공용 계정)
 - 저장소: `qotjdals147/naegi-games`
-- 포탈: https://apppack.pages.dev
+- 포탈: https://appfac.pages.dev
 
 ## 게임
 | 게임 | 인원 | 방식 |
