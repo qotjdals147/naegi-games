@@ -135,12 +135,23 @@ def play_soccer(page):
     page.click("#soccerPass")
     page.wait_for_selector("#soccerCurtain:not([hidden])")
     page.click("#soccerCurtainBtn")
+    page.wait_for_selector("#soccerPick:not([hidden])")
     page.click('#soccerDirs button[data-dir="left"]')  # 같은 방향 → 막힘 → 키커 계산
-    page.click("#soccerPass")
-    page.wait_for_selector("#soccerResult:not([hidden])", timeout=6000)
+    # 골키퍼가 방향을 고르면 숫자/방향이 보이지 않는 가림 화면 + 결과 공개 버튼
+    page.wait_for_selector("#soccerReveal:not([hidden])")
+    check(page.query_selector("#soccerPick").is_hidden(), "soccer keeper pick hidden")
+    check(len(page.query_selector_all("#soccerDirs button.sel")) == 0, "soccer no direction highlight")
+    check(page.get_attribute("#soccerBall", "class") == "ball", "soccer ball not moved yet")
+    page.click("#soccerRevealBtn")
+    page.wait_for_selector("#soccerCount:not([hidden])")
+    page.wait_for_timeout(1400)
+    check(page.get_attribute("#soccerBall", "class") == "ball", "soccer ball hidden during countdown")
+    check(page.get_attribute("#soccerKeeperFig", "class") == "keeper", "soccer keeper hidden during countdown")
+    page.wait_for_selector("#soccerResult:not([hidden])", timeout=8000)
     txt = page.inner_text("#soccerResult")
     check("민수" in txt and "당첨" in txt, f"soccer result {txt!r}")
     check("win-kicker" in (page.get_attribute("#soccerResult", "class") or ""), "soccer save class")
+    check("left" in (page.get_attribute("#soccerBall", "class") or ""), "soccer ball flew to left")
     page.click("#soccerAgain")
     page.wait_for_selector("#soccerCurtain:not([hidden])")
     # 2라운드: 골 → 골키퍼 계산
@@ -149,12 +160,13 @@ def play_soccer(page):
     page.click("#soccerPass")
     page.click("#soccerCurtainBtn")
     page.click('#soccerDirs button[data-dir="center"]')
-    page.click("#soccerPass")
-    page.wait_for_selector("#soccerResult:not([hidden])", timeout=6000)
+    page.wait_for_selector("#soccerReveal:not([hidden])")
+    page.click("#soccerRevealBtn")
+    page.wait_for_selector("#soccerResult:not([hidden])", timeout=8000)
     txt = page.inner_text("#soccerResult")
     check("지훈" in txt and "당첨" in txt, f"soccer goal result {txt!r}")
     check("win-keeper" in (page.get_attribute("#soccerResult", "class") or ""), "soccer goal class")
-    return "soccer: 막힘→키커, 골→골키퍼 당첨 모두 확인"
+    return "soccer: 선방→키커, 골→골키퍼 + 결과 공개 3초 카운트다운(방향 숨김)"
 
 
 def play_nunchi(page):
@@ -170,14 +182,19 @@ def play_nunchi(page):
         page.click("#nunchiCurtainBtn")
         page.wait_for_selector("#nunchiPad:not([hidden])")
         page.click(f"#nunchiNums button >> nth={p-1}")
-        page.wait_for_selector("#nunchiChosen:not([hidden])")
-        page.click("#nunchiPass")
+        # 선택 즉시 가림 화면: 고른 숫자가 화면에 남지 않아야 한다
+        page.wait_for_selector("#nunchiCurtain:not([hidden])")
+        check(page.query_selector("#nunchiPad").is_hidden(), "nunchi pad hidden right after pick")
+        body = page.inner_text("#nunchiPlay")
+        check(str(p) not in body.replace("1 ~ 8", ""), f"nunchi leaked chosen number {p}: {body!r}")
+        check("선택 완료" in body, f"nunchi handoff screen missing: {body!r}")
+        page.click("#nunchiCurtainBtn")
     page.wait_for_selector("#nunchiCurtain:not([hidden])")
     page.click("#nunchiCurtainBtn")  # 동시 공개
     page.wait_for_selector("#nunchiResult:not([hidden])", timeout=15000)
     txt = page.inner_text("#nunchiResult")
     check("P1" in txt and "당첨" in txt, f"nunchi result {txt!r}")
-    return "nunchi: 1·2·3·4 선택 → 최소 숫자 P1 당첨"
+    return "nunchi: 선택 즉시 가림 화면 → 1·2·3·4 → 최소 숫자 P1 당첨"
 
 
 def main():

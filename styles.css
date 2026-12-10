@@ -285,6 +285,8 @@ input[type=text]:focus{outline:0;border-color:var(--violet);box-shadow:0 0 0 3px
   z-index:5;pointer-events:none;color:#fff;font-size:76px;font-weight:800;
   font-family:"Black Han Sans",sans-serif;text-shadow:0 6px 24px rgba(0,0,0,.5);
 }
+/* 손가락 판: 카운트다운은 손가락 원과 겹치지 않게 판 위쪽에 표시 */
+.finger-stage .countdown{top:44px;transform:translate(-50%,0);font-size:46px}
 .countdown span{display:block;animation:pop .9s ease-in-out infinite}
 @keyframes pop{0%{transform:scale(.8);opacity:.4}35%{transform:scale(1.1);opacity:1}100%{transform:scale(.95);opacity:.85}}
 .finger-result{
@@ -332,7 +334,7 @@ input[type=text]:focus{outline:0;border-color:var(--violet);box-shadow:0 0 0 3px
 .soccer-setup .field{margin-bottom:12px}
 .soccer-names{display:grid;gap:10px;margin-bottom:14px}
 .soccer-names label{display:grid;gap:5px}
-.pitch-wrap{background:#e8f7ee;border:1px solid #cfe8da;border-radius:16px;padding:14px 12px 46px;position:relative;overflow:hidden}
+.pitch-wrap{background:#e8f7ee;border:1px solid #cfe8da;border-radius:16px;padding:14px 12px 18px;position:relative;overflow:hidden}
 .goal{
   position:relative;height:150px;margin:0 auto;max-width:300px;
   border:5px solid #fff;border-bottom-width:0;border-radius:6px 6px 0 0;
@@ -344,6 +346,11 @@ input[type=text]:focus{outline:0;border-color:var(--violet);box-shadow:0 0 0 3px
 }
 .goal-zone{border-right:1px dashed rgba(21,22,29,.14);position:relative;transition:background .25s}
 .goal-zone:last-child{border-right:0}
+.zone-label{
+  position:absolute;top:6px;left:0;right:0;text-align:center;
+  font-size:10.5px;font-weight:800;color:#3f8f68;letter-spacing:.02em;
+  pointer-events:none;user-select:none;
+}
 .goal-zone.hl{background:rgba(255,183,3,.22)}
 .goal-zone.keeper-hl{background:rgba(91,91,240,.16)}
 .goal.no-anim .keeper,.goal.no-anim .ball,.goal.no-anim .goal-zone{transition:none !important}
@@ -356,16 +363,19 @@ input[type=text]:focus{outline:0;border-color:var(--violet);box-shadow:0 0 0 3px
 .keeper.center{left:50%}
 .keeper.right{left:84%}
 .ball{
-  position:absolute;bottom:-36px;left:50%;transform:translateX(-50%);
+  position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);
   font-size:26px;line-height:1;transition:left .55s cubic-bezier(.3,1.4,.5,1),bottom .55s,transform .55s;
   filter:drop-shadow(0 3px 5px rgba(0,0,0,.2));
 }
 .ball.left{left:16%;bottom:58%}
 .ball.center{left:50%;bottom:58%}
 .ball.right{left:84%;bottom:58%}
-.ball.saved{left:50%;bottom:6%;transform:translateX(-50%) rotate(20deg)}
+/* 선방: 골키퍼 장갑 바로 위에 공이 멈춘다(장갑과 겹치지 않게 44px 위) */
+.ball.left.saved{left:16%;bottom:32%;transform:translateX(-50%) rotate(-14deg)}
+.ball.center.saved{left:50%;bottom:32%;transform:translateX(-50%) rotate(-14deg)}
+.ball.right.saved{left:84%;bottom:32%;transform:translateX(-50%) rotate(14deg)}
 .pitch-label{
-  text-align:center;font-size:11px;font-weight:800;color:#2f7d57;margin:8px 0 0;letter-spacing:.04em;
+  text-align:center;font-size:11px;font-weight:800;color:#2f7d57;margin:52px 0 0;letter-spacing:.02em;
 }
 .dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .dirs button{
@@ -393,6 +403,22 @@ input[type=text]:focus{outline:0;border-color:var(--violet);box-shadow:0 0 0 3px
 .curtain-card .cc-name{font-size:22px;font-weight:800;margin:6px 0 2px;color:#fff}
 .curtain-card .cc-note{font-size:12.5px;color:#c3c7d8;margin:0}
 .curtain-card .big-btn{background:var(--accent)}
+.soccer-count{
+  margin-top:14px;padding:14px 16px;border-radius:16px;background:#fff;border:1.5px solid var(--line);
+  text-align:center;animation:pop2 .3s ease;
+}
+.soccer-count .sc-num{
+  font-family:"Black Han Sans",sans-serif;font-size:64px;line-height:1.08;margin:0;
+  color:var(--accent);letter-spacing:-.02em;
+}
+.soccer-count .sc-num.tick{animation:tickPop .5s cubic-bezier(.22,1,.36,1)}
+@keyframes tickPop{0%{transform:scale(.62);opacity:.25}55%{transform:scale(1.14);opacity:1}100%{transform:scale(1);opacity:1}}
+.soccer-count .sc-note{font-size:12.5px;font-weight:800;color:var(--sub);margin:2px 0 0}
+.goal.tense{box-shadow:0 0 0 2px rgba(21,22,29,.08)}
+.pitch-wrap.tense{border-color:#ffb3a0;box-shadow:0 0 0 3px rgba(255,90,54,.12);animation:tensePulse .9s ease-in-out infinite alternate}
+@keyframes tensePulse{from{box-shadow:0 0 0 2px rgba(255,90,54,.08)}to{box-shadow:0 0 0 5px rgba(255,90,54,.18)}}
+.goal.tense .ball{animation:ballBob .62s ease-in-out infinite alternate}
+@keyframes ballBob{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(-5px)}}
 
 /* ── 눈치게임 ── */
 .range-note{
@@ -409,12 +435,6 @@ input[type=text]:focus{outline:0;border-color:var(--violet);box-shadow:0 0 0 3px
 .nunchi-turn{text-align:center;margin:0 0 4px}
 .nunchi-turn .nt-kicker{font-size:12px;font-weight:800;color:var(--sub);letter-spacing:.05em}
 .nunchi-turn .nt-name{font-size:24px;font-weight:800;letter-spacing:-.03em}
-.chosen-box{
-  margin-top:14px;padding:20px 16px;border-radius:16px;background:#fff;border:1.5px solid var(--line);
-  text-align:center;
-}
-.chosen-box .cb-num{font-size:40px;font-weight:800;color:var(--violet);line-height:1.1;margin:2px 0}
-.chosen-box .cb-note{font-size:12.5px;color:var(--sub);margin:0 0 12px}
 .reveal-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
 .reveal-row{
   display:flex;align-items:center;justify-content:space-between;gap:10px;

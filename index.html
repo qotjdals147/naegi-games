@@ -122,7 +122,7 @@
     <h3>먼저 알아 둘 것</h3>
     <ol>
       <li><b>인원과 이름을 정합니다.</b> 이름을 비우면 1번·2번으로 부릅니다.</li>
-      <li><b>한 명씩 폰을 돌려 쓰는 게임</b>(승부차기·눈치게임)은 다른 사람이 화면을 보지 않게 해 주세요.</li>
+      <li><b>한 명씩 폰을 돌려 쓰는 게임</b>(승부차기·눈치게임)은 다른 사람이 화면을 보지 않게 해 주세요. 고른 방향·숫자는 고르는 순간 가려지고 화면에 남지 않습니다.</li>
       <li><b>새로고침하거나 홈으로 나가면</b> 진행 중이던 판은 초기화되고 설정 화면으로 돌아갑니다. 자동 초기화 타이머는 없습니다.</li>
       <li><b>주소에 <code>?kiosk=1</code></b>을 붙이면 브라우저 저장소를 전혀 쓰지 않습니다.</li>
     </ol>
@@ -140,10 +140,10 @@
     <p>인원과 이름을 정하면 <b>인원수 × 2</b>개의 칸이 나오고, 그중 한 칸에 폭탄이 숨어 있습니다. 차례대로 칸을 하나씩 눌러 가며, 폭탄을 누른 사람이 당첨(계산)입니다. 안전한 칸을 누르면 다음 사람에게 차례가 넘어갑니다.</p>
 
     <h3>5. ⚽ 1:1 승부차기 <span class="badge">2명 전용</span></h3>
-    <p>키커와 골키퍼 이름을 넣고 시작합니다. ① 키커만 화면을 보며 <b>왼쪽·가운데·오른쪽</b> 중 하나를 고르고 <b>골키퍼에게 넘기기</b>를 누릅니다. ② 골키퍼만 화면을 보며 방향을 고릅니다. ③ 키커가 고른 방향과 골키퍼가 고른 방향이 같으면 <b>막은 것</b>이라 키커가 계산, 다르면 <b>골</b>이라 골키퍼가 계산입니다.</p>
+    <p>키커와 골키퍼 이름을 넣고 시작합니다. ① 키커만 화면을 보며 <b>골대 안 왼쪽·가운데·오른쪽</b> 중 하나를 고르고 <b>골키퍼에게 넘기기</b>를 누릅니다. ② 골키퍼도 자기만 화면을 보며 방향을 고릅니다. 고른 방향은 화면에 표시되지 않습니다. ③ 둘 다 함께 화면을 보고 <b>결과 공개</b>를 누르면 <b>3초 카운트다운</b> 뒤 공과 장갑이 동시에 날아가 결과가 나옵니다. 키커와 골키퍼의 방향이 같으면 <b>막은 것</b>이라 키커가 계산, 다르면 <b>골</b>이라 골키퍼가 계산입니다.</p>
 
     <h3>6. 👁️ 몰래 숫자 눈치게임 <span class="badge">3~10명 추천</span></h3>
-    <p>인원과 이름을 넣으면 <b>1 ~ (인원수 × 2)</b> 범위의 숫자판이 나옵니다. 한 사람씩 폰을 받아 남에게 보이지 않게 숫자 하나를 고르고 다음 사람에게 넘깁니다. 전원이 고르면 동시에 공개하고, <b>같은 숫자를 고른 사람이 있으면 그 사람들끼리 재대결</b>, 아무도 겹치지 않으면 <b>가장 작은 숫자를 고른 사람이 당첨</b>입니다.</p>
+    <p>인원과 이름을 넣으면 <b>1 ~ (인원수 × 2)</b> 범위의 숫자판이 나옵니다. 한 사람씩 폰을 받아 남에게 보이지 않게 숫자 하나를 고르면, 고른 숫자는 화면에 남지 않고 바로 가림 화면으로 넘어갑니다. 가림 화면에서 <b>다음 사람에게 넘기기</b>를 눌러 폰을 건네주세요. 전원이 고르면 동시에 공개하고, <b>같은 숫자를 고른 사람이 있으면 그 사람들끼리 재대결</b>, 아무도 겹치지 않으면 <b>가장 작은 숫자를 고른 사람이 당첨</b>입니다.</p>
 
     <h3>공통 규칙</h3>
     <ul>
@@ -409,15 +409,15 @@
     <div class="play" id="soccerPlay" hidden>
       <p class="turn-banner" id="soccerTurn"></p>
 
-      <div class="pitch-wrap">
+      <div class="pitch-wrap" id="soccerPitch">
         <div class="goal" id="soccerGoal">
-          <div class="goal-zone" data-zone="left"></div>
-          <div class="goal-zone" data-zone="center"></div>
-          <div class="goal-zone" data-zone="right"></div>
-          <span class="keeper" id="soccerKeeperFig">🧤</span>
-          <span class="ball" id="soccerBall">⚽</span>
+          <div class="goal-zone" data-zone="left"><span class="zone-label">왼쪽</span></div>
+          <div class="goal-zone" data-zone="center"><span class="zone-label">가운데</span></div>
+          <div class="goal-zone" data-zone="right"><span class="zone-label">오른쪽</span></div>
+          <span class="keeper" id="soccerKeeperFig" aria-hidden="true">🧤</span>
+          <span class="ball" id="soccerBall" aria-hidden="true">⚽</span>
         </div>
-        <p class="pitch-label" id="soccerPitchLabel">왼쪽 · 가운데 · 오른쪽</p>
+        <p class="pitch-label" id="soccerPitchLabel">키커와 골키퍼가 같은 방향이면 막힙니다</p>
       </div>
 
       <div class="curtain-card" id="soccerCurtain">
@@ -438,6 +438,18 @@
           <p class="note" id="soccerPassNote">선택을 숨기고 골키퍼에게 폰을 넘기세요</p>
           <button class="big-btn" type="button" id="soccerPass">골키퍼에게 넘기기 →</button>
         </div>
+      </div>
+
+      <div class="curtain-card reveal-card" id="soccerReveal" hidden>
+        <p class="cc-kicker">방향은 숨겨져 있습니다</p>
+        <p class="cc-name">둘 다 함께 화면을 보세요!</p>
+        <p class="cc-note">결과 공개를 누르면 3초 카운트다운 뒤 슛이 시작됩니다</p>
+        <button class="big-btn" type="button" id="soccerRevealBtn" style="margin-top:12px">결과 공개</button>
+      </div>
+
+      <div class="soccer-count" id="soccerCount" hidden>
+        <p class="sc-num" id="soccerCountNum">3</p>
+        <p class="sc-note" id="soccerCountNote">3초 뒤 슛이 시작됩니다</p>
       </div>
 
       <div class="soccer-result" id="soccerResult" hidden>
@@ -489,14 +501,6 @@
         <div class="num-grid" id="nunchiNums"></div>
       </div>
 
-      <div id="nunchiChosen" hidden>
-        <div class="chosen-box">
-          <p class="sub">선택한 숫자</p>
-          <p class="cb-num" id="nunchiChosenNum">—</p>
-          <p class="cb-note">숫자를 기억하고, 폰을 다음 사람에게 넘기세요</p>
-          <button class="big-btn" type="button" id="nunchiPass">다음 사람에게 넘기기 →</button>
-        </div>
-      </div>
 
       <div id="nunchiReveal" hidden>
         <p class="nunchi-turn"><span class="nt-kicker" id="nunchiRoundTag">1라운드</span><br><span class="nt-name">동시 공개</span></p>

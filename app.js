@@ -656,12 +656,23 @@
     var r = stage.getBoundingClientRect();
     if (!r.width) return;
     var pad = 56;
+    /* 손가락 원(지름 56px)끼리 최소 62px 떨어지게 놓아 서로 겹치지 않게 한다 */
+    var best = null, bestD = -1;
+    for (var t = 0; t < 60; t++) {
+      // 카운트다운 숫자(판 위쪽)를 피해 그 아래부터 놓는다
+      var topY = Math.max(140, Math.round(r.height * 0.30));
+      var cand = {
+        x: pad + Math.random() * Math.max(10, r.width - pad * 2),
+        y: topY + Math.random() * Math.max(10, r.height - topY - 100)
+      };
+      var minD = Infinity;
+      finger.map.forEach(function (f) { minD = Math.min(minD, Math.hypot(f.x - cand.x, f.y - cand.y)); });
+      if (minD >= 62) { best = cand; break; }
+      if (minD > bestD) { bestD = minD; best = cand; }
+    }
+    if (!best) return;
     finger.vcount++;
-    finger.map.set('v' + finger.vcount, {
-      x: pad + Math.random() * Math.max(10, r.width - pad * 2),
-      y: 120 + Math.random() * Math.max(10, r.height - 240),
-      virtual: true
-    });
+    finger.map.set('v' + finger.vcount, { x: best.x, y: best.y, virtual: true });
     fingerUpdate();
   }
 
@@ -764,18 +775,24 @@
     byId('soccerAgain').hidden = true;
     byId('soccerCurtain').hidden = true;
     byId('soccerPick').hidden = true;
+    byId('soccerReveal').hidden = true;
+    byId('soccerCount').hidden = true;
+    byId('soccerPitch').classList.remove('tense');
+    byId('soccerGoal').classList.remove('tense');
     soccerPitchReset();
   }
 
   function soccerPitchReset() {
     var goal = byId('soccerGoal');
     goal.classList.add('no-anim');
+    goal.classList.remove('tense');
+    byId('soccerPitch').classList.remove('tense');
     byId('soccerKeeperFig').className = 'keeper';
     var b = byId('soccerBall');
     b.className = 'ball';
     var zones = document.querySelectorAll('#soccerGoal .goal-zone');
     for (var i = 0; i < zones.length; i++) zones[i].classList.remove('hl', 'keeper-hl');
-    byId('soccerPitchLabel').textContent = '왼쪽 · 가운데 · 오른쪽';
+    byId('soccerPitchLabel').textContent = '키커와 골키퍼가 같은 방향이면 막힙니다';
     void goal.offsetWidth;
     later(function () { goal.classList.remove('no-anim'); }, 60);
   }
@@ -797,6 +814,8 @@
     byId('soccerResult').hidden = true;
     byId('soccerAgain').hidden = true;
     byId('soccerPick').hidden = true;
+    byId('soccerReveal').hidden = true;
+    byId('soccerCount').hidden = true;
     byId('soccerTurn').textContent = '① 키커부터 방향을 고릅니다';
     showSoccerCurtain(soccer.kicker, '키커 차례입니다. 키커만 화면을 보세요.', '방향 고르기');
   }
@@ -828,57 +847,102 @@
   }
 
   function soccerPickDir(dir) {
-    if (soccer.step === 'kicker') soccer.kPick = dir; else soccer.gPick = dir;
-    byId('soccerPassWrap').hidden = false;
-    byId('soccerPassNote').textContent = soccer.step === 'kicker'
-      ? '선택을 숨기고 골키퍼에게 폰을 넘기세요'
-      : '키커의 선택과 함께 결과가 공개됩니다';
-    byId('soccerPass').textContent = soccer.step === 'kicker' ? '골키퍼에게 넘기기 →' : '결과 공개 →';
-  }
-
-  function soccerPass() {
     if (soccer.step === 'kicker') {
-      soccer.step = 'keeper';
-      byId('soccerPick').hidden = true;
-      byId('soccerPassWrap').hidden = true;
-      byId('soccerTurn').textContent = '② 골키퍼에게 폰을 넘겼습니다';
-      showSoccerCurtain(soccer.keeper, '키커의 선택은 숨겨져 있습니다. 골키퍼만 화면을 보세요.', '방향 고르기');
-    } else {
-      soccerResolve();
+      soccer.kPick = dir;
+      byId('soccerPassWrap').hidden = false;
+      byId('soccerPassNote').textContent = '선택을 숨기고 골키퍼에게 폰을 넘기세요';
+      byId('soccerPass').textContent = '골키퍼에게 넘기기 →';
+    } else if (soccer.step === 'keeper') {
+      // 골키퍼가 고른 방향은 화면에 남기지 않고 바로 가림 화면으로 넘긴다.
+      soccer.gPick = dir;
+      clearDirSelection();
+      soccerShowReveal();
     }
   }
 
-  function soccerResolve() {
+  function soccerShowReveal() {
+    soccer.step = 'reveal';
     byId('soccerPick').hidden = true;
     byId('soccerPassWrap').hidden = true;
+    byId('soccerTurn').textContent = '③ 둘 다 함께 화면을 봅니다';
+    byId('soccerReveal').hidden = false;
+  }
+
+  function soccerPass() {
+    if (soccer.step !== 'kicker') return;
+    soccer.step = 'keeper';
+    byId('soccerPick').hidden = true;
+    byId('soccerPassWrap').hidden = true;
+    clearDirSelection();
+    byId('soccerTurn').textContent = '② 골키퍼에게 폰을 넘겼습니다';
+    showSoccerCurtain(soccer.keeper, '키커의 선택은 숨겨져 있습니다. 골키퍼만 화면을 보세요.', '방향 고르기');
+  }
+
+  /* 결과 공개 → 3초 카운트다운 → 0에서 공·장갑 동시 출발 */
+  function soccerRevealStart() {
+    if (soccer.step !== 'reveal') return;
+    soccer.step = 'count';
+    byId('soccerReveal').hidden = true;
+    byId('soccerTurn').textContent = '곧 슛! 3초 카운트다운';
+    byId('soccerCount').hidden = false;
+    byId('soccerCountNote').textContent = '3초 뒤 슛이 시작됩니다';
+    byId('soccerGoal').classList.add('tense');
+    byId('soccerPitch').classList.add('tense');
+    soccerCount(3);
+  }
+
+  function soccerCount(n) {
+    if (soccer.step !== 'count') return;
+    var num = byId('soccerCountNum');
+    if (n === 0) {
+      num.textContent = '0';
+      num.classList.remove('tick');
+      void num.offsetWidth;
+      num.classList.add('tick');
+      byId('soccerCountNote').textContent = '슛!';
+      soccerKick();
+      return;
+    }
+    num.textContent = String(n);
+    num.classList.remove('tick');
+    void num.offsetWidth;
+    num.classList.add('tick');
+    later(function () { soccerCount(n - 1); }, 1000);
+  }
+
+  function soccerKick() {
     var kp = soccer.kPick, gp = soccer.gPick;
+    var save = (kp === gp);
     var kZone = document.querySelector('#soccerGoal .goal-zone[data-zone="' + kp + '"]');
     var gZone = document.querySelector('#soccerGoal .goal-zone[data-zone="' + gp + '"]');
     if (kZone) kZone.classList.add('hl');
     if (gZone) gZone.classList.add('keeper-hl');
     byId('soccerKeeperFig').className = 'keeper ' + gp;
-    byId('soccerBall').className = 'ball ' + kp;
+    byId('soccerBall').className = 'ball ' + kp + (save ? ' saved' : '');
     byId('soccerPitchLabel').textContent = '키커 ' + dirKo(kp) + ' · 골키퍼 ' + dirKo(gp);
     byId('soccerTurn').textContent = '결과 공개';
+    byId('soccerPitch').classList.remove('tense');
+    byId('soccerGoal').classList.remove('tense');
+    later(function () { byId('soccerCount').hidden = true; }, 700);
+    later(function () { soccerResult(save); }, 1050);
+  }
 
-    later(function () {
-      var save = (kp === gp);
-      var res = byId('soccerResult');
-      res.hidden = false;
-      soccer.step = 'done';
-      if (save) {
-        res.className = 'soccer-result win-kicker';
-        byId('soccerResultKicker').textContent = '🧤 막았다!';
-        byId('soccerResultName').innerHTML = esc(soccer.kicker) + ' 당첨';
-        byId('soccerResultNote').innerHTML = '골키퍼 ' + esc(soccer.keeper) + '가 막았습니다. 오늘 계산은 <b>' + esc(soccer.kicker) + '</b>!';
-      } else {
-        res.className = 'soccer-result win-keeper';
-        byId('soccerResultKicker').textContent = '⚽ 골!';
-        byId('soccerResultName').innerHTML = esc(soccer.keeper) + ' 당첨';
-        byId('soccerResultNote').innerHTML = '키커 ' + esc(soccer.kicker) + '의 슛이 들어갔습니다. 오늘 계산은 <b>' + esc(soccer.keeper) + '</b>!';
-      }
-      byId('soccerAgain').hidden = false;
-    }, 950);
+  function soccerResult(save) {
+    var res = byId('soccerResult');
+    res.hidden = false;
+    soccer.step = 'done';
+    if (save) {
+      res.className = 'soccer-result win-kicker';
+      byId('soccerResultKicker').textContent = '🧤 막았다!';
+      byId('soccerResultName').innerHTML = esc(soccer.kicker) + ' 당첨';
+      byId('soccerResultNote').innerHTML = '골키퍼 ' + esc(soccer.keeper) + '가 막았습니다. 오늘 계산은 <b>' + esc(soccer.kicker) + '</b>!';
+    } else {
+      res.className = 'soccer-result win-keeper';
+      byId('soccerResultKicker').textContent = '⚽ 골!';
+      byId('soccerResultName').innerHTML = esc(soccer.keeper) + ' 당첨';
+      byId('soccerResultNote').innerHTML = '키커 ' + esc(soccer.kicker) + '의 슛이 들어갔습니다. 오늘 계산은 <b>' + esc(soccer.keeper) + '</b>!';
+    }
+    byId('soccerAgain').hidden = false;
   }
 
   function dirKo(d) {
@@ -903,7 +967,6 @@
   function hideNunchiPanels() {
     byId('nunchiCurtain').hidden = true;
     byId('nunchiPad').hidden = true;
-    byId('nunchiChosen').hidden = true;
     byId('nunchiReveal').hidden = true;
   }
 
@@ -952,13 +1015,16 @@
           grid.appendChild(b);
         })(k);
       }
-    } else if (nunchi.phase === 'chosen') {
-      var ci = nunchi.participants[nunchi.turn];
-      byId('nunchiChosen').hidden = false;
-      byId('nunchiChosenNum').textContent = String(nunchi.picks[ci]);
-      var pass = byId('nunchiPass');
-      pass.textContent = nunchi.turn + 1 < nunchi.participants.length ? '다음 사람에게 넘기기 →' : '마지막 사람이었습니다 →';
-      pass.onclick = nunchiPassTurn;
+    } else if (nunchi.phase === 'handoff') {
+      byId('nunchiCurtain').hidden = false;
+      byId('nunchiCurtainKicker').textContent = '선택 완료';
+      byId('nunchiCurtainName').textContent = '숫자는 숨겨져 있습니다';
+      byId('nunchiCurtainNote').textContent = nunchi.turn + 1 < nunchi.participants.length
+        ? '폰을 다음 사람에게 넘기세요.'
+        : '마지막 사람입니다. 모두 골랐는지 확인하고 폰을 가운데에 두세요.';
+      var hb = byId('nunchiCurtainBtn');
+      hb.textContent = nunchi.turn + 1 < nunchi.participants.length ? '다음 사람에게 넘기기 →' : '모두 골랐습니다 →';
+      hb.onclick = nunchiPassTurn;
     } else if (nunchi.phase === 'wait') {
       byId('nunchiCurtain').hidden = false;
       byId('nunchiCurtainKicker').textContent = '모두 골랐습니다';
@@ -981,7 +1047,8 @@
   function nunchiChoose(num) {
     var idx = nunchi.participants[nunchi.turn];
     nunchi.picks[idx] = num;
-    nunchi.phase = 'chosen';
+    /* 고른 숫자는 화면에 남기지 않고, 그 자리에서 바로 가림 화면으로 전환한다 */
+    nunchi.phase = 'handoff';
     nunchiRender();
   }
 
@@ -1197,6 +1264,7 @@
       soccerPickDir(b.getAttribute('data-dir'));
     });
     byId('soccerPass').onclick = soccerPass;
+    byId('soccerRevealBtn').onclick = soccerRevealStart;
 
     /* 눈치게임 */
     nunchi = { names: [], n: 4, range: 8, participants: [], picks: {}, turn: 0, round: 1, phase: 'pass', collided: [] };
