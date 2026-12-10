@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://naegi-games.pages.dev/sitemap.xml

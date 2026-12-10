@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>계산/내기 미니게임 — 사다리타기·룰렛·눈치게임으로 오늘 계산 정하기</title>
+<meta name="description" content="모임에서 오늘 계산할 사람을 정하는 6가지 미니게임. 사다리타기(2~8명), 원형 룰렛(2~10명), 손가락 뽑기(2~6명), 폭탄 러시안룰렛(2~10명), 1:1 승부차기(2명), 몰래 숫자 눈치게임(3~10명). 이름만 넣으면 폰 하나로 바로 시작하는 무료 웹앱.">
+<meta name="keywords" content="계산 내기, 사다리타기, 룰렛 돌리기, 눈치게임, 폭탄 러시안룰렛, 손가락 뽑기, 승부차기 내기, 모임 게임, 술자리 내기, 벌칙 정하기, 앱팩">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-1889583966867923">
+<meta name="theme-color" content="#ff5a36">
+<meta name="apple-mobile-web-app-title" content="계산/내기 미니게임">
+<link rel="canonical" href="https://naegi-games.pages.dev/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="계산/내기 미니게임">
+<meta property="og:title" content="계산/내기 미니게임 — 오늘 계산은 누가?">
+<meta property="og:description" content="사다리타기·룰렛·손가락 뽑기·폭탄 러시안룰렛·1:1 승부차기·몰래 숫자 눈치게임. 이름만 넣으면 폰 하나로 바로 정해집니다.">
+<meta property="og:url" content="https://naegi-games.pages.dev/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://naegi-games.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="계산/내기 미니게임 — 오늘 계산은 누가?">
+<meta name="twitter:description" content="6가지 미니게임으로 계산할 사람 정하기. 설치·회원가입 없이 폰 하나로.">
+<meta name="twitter:image" content="https://naegi-games.pages.dev/og.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff5a36'/%3E%3Ctext x='50' y='73' font-family='-apple-system,Apple SD Gothic Neo,sans-serif' font-size='52' font-weight='800' fill='%23fff' text-anchor='middle'%3E%F0%9F%92%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1889583966867923" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "계산/내기 미니게임",
+      "url": "https://naegi-games.pages.dev/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Android, iOS, Windows, macOS",
+      "inLanguage": "ko-KR",
+      "description": "모임에서 계산할 사람을 정하는 6가지 미니게임 모음. 사다리타기, 원형 룰렛, 손가락 랜덤 뽑기, 폭탄 러시안룰렛, 1:1 승부차기, 몰래 숫자 눈치게임을 참가자 이름만 넣어 폰 하나로 진행한다.",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "사다리타기 (2~8명, 계산 인원 설정)",
+        "원형 룰렛 (2~10명)",
+        "손가락 랜덤 뽑기 (2~6명, 멀티터치)",
+        "폭탄 러시안룰렛 (2~10명)",
+        "1:1 승부차기 (2명)",
+        "몰래 숫자 눈치게임 (3~10명)"
+      ],
+      "publisher": { "@type": "Organization", "name": "앱팩", "url": "https://apppack.pages.dev/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "앱팩", "item": "https://apppack.pages.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "계산/내기 미니게임", "item": "https://naegi-games.pages.dev/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "계산/내기 미니게임은 어떤 게임인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "모임에서 오늘 계산할 사람이나 벌칙 받을 사람을 정하는 6가지 미니게임 모음입니다. 사다리타기, 원형 룰렛, 손가락 랜덤 뽑기, 폭탄 러시안룰렛, 1:1 승부차기, 몰래 숫자 눈치게임이 있고, 홈에서 원하는 게임 카드를 누르면 바로 시작합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "이름을 입력하지 않아도 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "됩니다. 이름 칸을 비워 두면 1번, 2번, 3번처럼 번호로 자동 지정됩니다. 이름은 최대 8자까지 넣을 수 있고, 인원을 바꿔도 이미 적은 이름은 그대로 남습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "인원은 몇 명까지 할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "게임마다 다릅니다. 사다리타기 2~8명, 원형 룰렛 2~10명, 손가락 랜덤 뽑기 2~6명, 폭탄 러시안룰렛 2~10명, 승부차기 2명 전용, 몰래 숫자 눈치게임 3~10명입니다. 각 게임 카드와 게임 화면 위에 적정 인원이 표시됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "진행 중이던 판은 새로고침하면 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "항상 처음 화면으로 돌아갑니다. 진행 중인 판을 저장하지 않기 때문에 새로고침하거나 홈으로 나갔다 들어오면 인원 설정부터 다시 시작합니다. 시간이 지나면 자동으로 초기화되는 타이머는 없습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 이름이 서버로 저장되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 참가자 이름은 게임을 진행하는 동안 브라우저 메모리에만 있고 서버로 보내지 않으며, 끝나거나 새로고침하면 사라집니다. 앱은 회원가입과 로그인, 결제가 없습니다. 광고 표시를 위해 Google AdSense가 쿠키를 사용할 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "키오스크 모드는 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "주소 뒤에 ?kiosk=1을 붙여 열면 브라우저 저장소(localStorage)를 전혀 쓰지 않습니다. 매장이나 행사장처럼 여러 사람이 같은 화면을 쓰는 기기에 두는 용도입니다. 일반 모드에서도 게임 진행 상황은 저장하지 않습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="ng">
+<a class="skip" href="#app">본문으로 바로가기</a>
+
+<header class="topbar">
+  <a class="back" href="https://apppack.pages.dev/" aria-label="앱팩으로 돌아가기">← 앱팩</a>
+  <span class="brand">계산/내기 미니게임</span>
+  <button class="help" type="button" id="helpBtn" aria-haspopup="dialog">? 게임 방법</button>
+</header>
+
+<dialog class="sheet" id="helpModal" aria-labelledby="helpTitle">
+  <div class="sheet-head">
+    <h2 id="helpTitle">게임 방법</h2>
+    <button class="sheet-x" type="button" id="helpClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <p>오늘 계산할 사람, 벌칙 받을 사람을 정하는 <b>6가지 미니게임</b>입니다. 설치도 회원가입도 없이 폰 하나로 진행하고, 참가자 이름은 <b>이 기기 안에서만</b> 쓰입니다.</p>
+
+    <h3>먼저 알아 둘 것</h3>
+    <ol>
+      <li><b>인원과 이름을 정합니다.</b> 이름을 비우면 1번·2번으로 부릅니다.</li>
+      <li><b>한 명씩 폰을 돌려 쓰는 게임</b>(승부차기·눈치게임)은 다른 사람이 화면을 보지 않게 해 주세요.</li>
+      <li><b>새로고침하거나 홈으로 나가면</b> 진행 중이던 판은 초기화되고 설정 화면으로 돌아갑니다. 자동 초기화 타이머는 없습니다.</li>
+      <li><b>주소에 <code>?kiosk=1</code></b>을 붙이면 브라우저 저장소를 전혀 쓰지 않습니다.</li>
+    </ol>
+
+    <h3>1. 🪜 사다리타기 <span class="badge">2~8명 추천</span></h3>
+    <p>인원(2~8명)과 이름, <b>계산 인원</b>(기본 1명)을 정하고 사다리를 만들면 세로줄과 가로줄이 생깁니다. <b>전체 출발</b>을 누르면 모두의 점이 동시에 내려가고, 이름 칩을 누르면 그 사람만 따로 내려갑니다. 맨 아래 상자에 <b>계산</b>이 나온 사람이 오늘 계산합니다. 한 번에 여러 명을 계산 인원으로 정할 수도 있습니다.</p>
+
+    <h3>2. 🎡 원형 룰렛 <span class="badge">2~10명 추천</span></h3>
+    <p>인원과 이름을 넣고 룰렛을 돌립니다. 판이 몇 바퀴 돌다 천천히 멈추고, 위쪽 바늘이 가리키는 칸의 사람이 당첨입니다. 결과가 크게 나오고, <b>한 번 더 돌리기</b>로 같은 멤버에서 바로 다시 돌릴 수 있습니다.</p>
+
+    <h3>3. 👆 손가락 랜덤 뽑기 <span class="badge">2~6명 추천</span></h3>
+    <p>다 같이 화면에 <b>손가락을 하나씩</b> 대고 있으면 3초 카운트다운이 시작되고, 끝나는 순간 손가락 하나가 💣 당첨으로 표시됩니다. 카운트다운 중에 손가락을 떼면 취소되고 다시 셉니다. 혼자 하거나 PC에서 시험할 때는 <b>➕ 가상 손가락</b> 버튼으로 손가락을 추가하세요.</p>
+
+    <h3>4. 💣 폭탄 러시안룰렛 <span class="badge">2~10명 추천</span></h3>
+    <p>인원과 이름을 정하면 <b>인원수 × 2</b>개의 칸이 나오고, 그중 한 칸에 폭탄이 숨어 있습니다. 차례대로 칸을 하나씩 눌러 가며, 폭탄을 누른 사람이 당첨(계산)입니다. 안전한 칸을 누르면 다음 사람에게 차례가 넘어갑니다.</p>
+
+    <h3>5. ⚽ 1:1 승부차기 <span class="badge">2명 전용</span></h3>
+    <p>키커와 골키퍼 이름을 넣고 시작합니다. ① 키커만 화면을 보며 <b>왼쪽·가운데·오른쪽</b> 중 하나를 고르고 <b>골키퍼에게 넘기기</b>를 누릅니다. ② 골키퍼만 화면을 보며 방향을 고릅니다. ③ 키커가 고른 방향과 골키퍼가 고른 방향이 같으면 <b>막은 것</b>이라 키커가 계산, 다르면 <b>골</b>이라 골키퍼가 계산입니다.</p>
+
+    <h3>6. 👁️ 몰래 숫자 눈치게임 <span class="badge">3~10명 추천</span></h3>
+    <p>인원과 이름을 넣으면 <b>1 ~ (인원수 × 2)</b> 범위의 숫자판이 나옵니다. 한 사람씩 폰을 받아 남에게 보이지 않게 숫자 하나를 고르고 다음 사람에게 넘깁니다. 전원이 고르면 동시에 공개하고, <b>같은 숫자를 고른 사람이 있으면 그 사람들끼리 재대결</b>, 아무도 겹치지 않으면 <b>가장 작은 숫자를 고른 사람이 당첨</b>입니다.</p>
+
+    <h3>공통 규칙</h3>
+    <ul>
+      <li>모든 게임은 <b>당첨 = 계산(벌칙)</b>입니다. 결과 화면에 누가 계산하는지 크게 표시됩니다.</li>
+      <li>이름은 최대 8자, 비워 두면 번호로 자동 지정됩니다.</li>
+      <li>같은 멤버로 다시 하기, 목록으로 돌아가기가 모든 게임에 있습니다.</li>
+      <li>점수나 승패 기록은 저장하지 않습니다. 한 판이 끝나면 결과만 보여 주고 끝납니다.</li>
+    </ul>
+  </div>
+</dialog>
+
+<main id="app">
+
+  <!-- ══ 홈 ══ -->
+  <section class="view home" id="view-home">
+    <div class="hero">
+      <h1>계산/<em>내기</em><br>미니게임</h1>
+      <p class="lede">폰 하나로 오늘 계산할 사람을 정합니다. 게임을 고르고 이름만 넣으세요.</p>
+    </div>
+
+    <div class="cards" id="gameCards">
+      <button class="card" type="button" data-game="ladder">
+        <span class="c-top"><span class="c-emoji" aria-hidden="true">🪜</span><span class="c-name">사다리타기</span></span>
+        <span class="badge">2~8명 추천</span>
+        <span class="c-desc">사다리 타고 계산할 사람 정하기</span>
+      </button>
+      <button class="card roulette" type="button" data-game="roulette">
+        <span class="c-top"><span class="c-emoji" aria-hidden="true">🎡</span><span class="c-name">원형 룰렛</span></span>
+        <span class="badge">2~10명 추천</span>
+        <span class="c-desc">돌려서 바늘이 가리킨 사람</span>
+      </button>
+      <button class="card" type="button" data-game="finger">
+        <span class="c-top"><span class="c-emoji" aria-hidden="true">👆</span><span class="c-name">손가락 뽑기</span></span>
+        <span class="badge">2~6명 추천</span>
+        <span class="c-desc">손가락 대고 3초면 끝</span>
+      </button>
+      <button class="card" type="button" data-game="bomb">
+        <span class="c-top"><span class="c-emoji" aria-hidden="true">💣</span><span class="c-name">폭탄 러시안룰렛</span></span>
+        <span class="badge">2~10명 추천</span>
+        <span class="c-desc">칸 열다 폭탄 누르면 당첨</span>
+      </button>
+      <button class="card soccer" type="button" data-game="soccer">
+        <span class="c-top"><span class="c-emoji" aria-hidden="true">⚽</span><span class="c-name">1:1 승부차기</span></span>
+        <span class="badge hot">2명 전용</span>
+        <span class="c-desc">키커·골키퍼 서로 몰래</span>
+      </button>
+      <button class="card" type="button" data-game="nunchi">
+        <span class="c-top"><span class="c-emoji" aria-hidden="true">👁️</span><span class="c-name">몰래 숫자 눈치게임</span></span>
+        <span class="badge">3~10명 추천</span>
+        <span class="c-desc">몰래 숫자 골라 겹치면 재대결</span>
+      </button>
+    </div>
+
+    <div class="ad" aria-hidden="true">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block;width:100%;min-height:100px" data-ad-client="ca-pub-1889583966867923" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <details class="faq">
+      <summary>자주 묻는 질문</summary>
+      <details>
+        <summary>계산 인원을 여러 명으로 정할 수 있나요?</summary>
+        <p>사다리타기만 됩니다. 인원을 정한 뒤 ‘계산 인원’ 칩에서 1명부터 (인원수 − 1)명까지 고를 수 있습니다. 나머지 게임은 한 명씩 뽑습니다.</p>
+      </details>
+      <details>
+        <summary>이름 없이 번호로만 해도 되나요?</summary>
+        <p>됩니다. 이름 칸을 비워 두면 1번, 2번, 3번으로 자동 지정되고 그대로 결과에 표시됩니다. 이름은 최대 8자까지 넣을 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>폰을 한 대만 써도 되나요?</summary>
+        <p>됩니다. 모든 게임이 폰 한 대로 진행됩니다. 승부차기와 눈치게임은 한 사람씩 폰을 받아 방향·숫자를 고르는 방식이라, 넘겨받는 사람 외에는 화면을 보지 않게 해 주세요.</p>
+      </details>
+      <details>
+        <summary>새로고침하면 판이 이어지나요?</summary>
+        <p>아니요. 게임 상태를 저장하지 않아서 새로고침하거나 홈으로 나가면 처음 화면으로 돌아갑니다. 일정 시간이 지나 자동으로 리셋되는 기능은 없습니다.</p>
+      </details>
+      <details>
+        <summary>이름이 서버에 저장되나요?</summary>
+        <p>아니요. 이름은 게임 중 브라우저 메모리에만 있고 서버로 전송되지 않습니다. 회원가입·로그인·결제가 없으며, 광고 표시를 위해 Google AdSense가 쿠키를 사용할 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>키오스크 모드는 어떻게 쓰나요?</summary>
+        <p>주소 뒤에 <code>?kiosk=1</code>을 붙여 열면 브라우저 저장소(localStorage)를 전혀 쓰지 않습니다. 매장·행사장처럼 여러 사람이 함께 쓰는 기기에 두고 쓰기 좋습니다.</p>
+      </details>
+      <details>
+        <summary>당첨은 무슨 뜻인가요?</summary>
+        <p>이 앱에서 당첨은 ‘오늘 계산(또는 벌칙)을 맡는 사람’입니다. 결과 화면에 누가 계산하는지 크게 표시되고, 사다리타기처럼 여러 명이 당첨되면 그 전원이 계산 대상입니다.</p>
+      </details>
+    </details>
+
+    <div class="ad" aria-hidden="true">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block;width:100%;min-height:100px" data-ad-client="ca-pub-1889583966867923" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+  </section>
+
+  <!-- ══ 1. 사다리타기 ══ -->
+  <section class="view game" id="view-ladder" hidden>
+    <div class="game-head">
+      <button class="to-list" type="button" data-home>← 목록</button>
+      <h2><span class="g-emoji" aria-hidden="true">🪜</span> 사다리타기</h2>
+      <span class="badge">2~8명 추천</span>
+    </div>
+
+    <div class="panel setup" id="ladderSetup">
+      <div class="stepper-row">
+        <span class="label">참가자 <b id="ladderCount">4</b>명</span>
+        <div class="stepper">
+          <button type="button" id="ladderMinus" aria-label="참가자 한 명 줄이기">−</button>
+          <button type="button" id="ladderPlus" aria-label="참가자 한 명 늘리기">＋</button>
+        </div>
+      </div>
+      <div class="players" id="ladderPlayers"></div>
+      <div class="field-inline">
+        <span class="label">계산 인원</span>
+        <div class="chips" id="ladderWinChips" role="group" aria-label="계산 인원"></div>
+      </div>
+      <button class="big-btn accent" type="button" id="ladderStart">사다리 만들기</button>
+      <p class="hint">이름을 비우면 1번·2번으로 부릅니다 · 당첨 = 계산</p>
+    </div>
+
+    <div class="play" id="ladderPlay" hidden>
+      <div class="play-head">
+        <p class="turn-banner" id="ladderInfo">세로줄 위에서 시작해 아래 상자까지 내려갑니다</p>
+        <button class="link-btn" type="button" id="ladderRevealBtn">결과 한눈에 보기</button>
+      </div>
+      <div class="ladder-wrap">
+        <svg id="ladderSvg" viewBox="0 0 320 440" role="img" aria-label="사다리타기 판"></svg>
+      </div>
+      <div class="run-btns" id="ladderRunBtns"></div>
+      <div class="result-list" id="ladderResults" hidden></div>
+      <div class="actions">
+        <button class="ghost-btn" type="button" id="ladderAgain">같은 멤버로 다시</button>
+        <button class="ghost-btn" type="button" data-home>목록으로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 2. 원형 룰렛 ══ -->
+  <section class="view game" id="view-roulette" hidden>
+    <div class="game-head">
+      <button class="to-list" type="button" data-home>← 목록</button>
+      <h2><span class="g-emoji" aria-hidden="true">🎡</span> 원형 룰렛</h2>
+      <span class="badge">2~10명 추천</span>
+    </div>
+
+    <div class="panel setup" id="rouletteSetup">
+      <div class="stepper-row">
+        <span class="label">참가자 <b id="rouletteCount">4</b>명</span>
+        <div class="stepper">
+          <button type="button" id="rouletteMinus" aria-label="참가자 한 명 줄이기">−</button>
+          <button type="button" id="roulettePlus" aria-label="참가자 한 명 늘리기">＋</button>
+        </div>
+      </div>
+      <div class="players" id="roulettePlayers"></div>
+      <button class="big-btn accent" type="button" id="rouletteStart">룰렛 만들기</button>
+      <p class="hint">이름을 비우면 1번·2번으로 부릅니다 · 당첨 = 계산</p>
+    </div>
+
+    <div class="play" id="roulettePlay" hidden>
+      <div class="wheel-wrap">
+        <svg id="rouletteSvg" viewBox="0 0 300 300" role="img" aria-label="룰렛 판">
+          <g id="wheelRotate">
+            <g id="wheelSectors"></g>
+            <circle class="wheel-center" cx="150" cy="150" r="26"></circle>
+            <text x="150" y="157" text-anchor="middle" font-size="20" font-weight="800" fill="#15161d">🎯</text>
+          </g>
+          <polygon class="pin" points="150,2 160,26 140,26"></polygon>
+          <circle class="pin-dot" cx="150" cy="24" r="3"></circle>
+        </svg>
+      </div>
+      <p class="wheel-result" id="rouletteResult" aria-live="polite">룰렛을 돌려 주세요</p>
+      <button class="big-btn accent" type="button" id="rouletteSpin">룰렛 돌리기</button>
+      <p class="spin-hint">바늘이 가리킨 사람이 오늘 계산</p>
+      <div class="actions">
+        <button class="ghost-btn" type="button" id="rouletteAgain">같은 멤버로 다시</button>
+        <button class="ghost-btn" type="button" data-home>목록으로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 3. 손가락 뽑기 ══ -->
+  <section class="view game" id="view-finger" hidden>
+    <div class="game-head">
+      <button class="to-list" type="button" data-home>← 목록</button>
+      <h2><span class="g-emoji" aria-hidden="true">👆</span> 손가락 랜덤 뽑기</h2>
+      <span class="badge">2~6명 추천</span>
+    </div>
+
+    <div class="finger-wrap">
+      <div class="finger-stage" id="fingerStage">
+        <p class="finger-tip" id="fingerTip">모두 화면에 <b>손가락을 하나씩</b> 대고 있으면<br>3초 뒤에 한 명이 뽑힙니다</p>
+        <div class="finger-count">손가락 <b id="fingerCount">0</b>개</div>
+        <div class="finger-layer" id="fingerLayer"></div>
+        <div class="countdown" id="fingerCountdown" hidden><span>3</span></div>
+        <div class="finger-result" id="fingerResult" hidden></div>
+      </div>
+      <div class="finger-tools">
+        <button class="ghost-btn" type="button" id="fingerAdd">➕ 가상 손가락</button>
+        <button class="ghost-btn" type="button" id="fingerClear">모두 지우기</button>
+      </div>
+      <div class="actions">
+        <button class="ghost-btn" type="button" data-home>목록으로</button>
+      </div>
+      <p class="hint">손가락을 떼면 카운트다운이 취소됩니다 · 가상 손가락은 혼자 시험할 때</p>
+    </div>
+  </section>
+
+  <!-- ══ 4. 폭탄 러시안룰렛 ══ -->
+  <section class="view game" id="view-bomb" hidden>
+    <div class="game-head">
+      <button class="to-list" type="button" data-home>← 목록</button>
+      <h2><span class="g-emoji" aria-hidden="true">💣</span> 폭탄 러시안룰렛</h2>
+      <span class="badge">2~10명 추천</span>
+    </div>
+
+    <div class="panel setup" id="bombSetup">
+      <div class="stepper-row">
+        <span class="label">참가자 <b id="bombCount">4</b>명</span>
+        <div class="stepper">
+          <button type="button" id="bombMinus" aria-label="참가자 한 명 줄이기">−</button>
+          <button type="button" id="bombPlus" aria-label="참가자 한 명 늘리기">＋</button>
+        </div>
+      </div>
+      <div class="players" id="bombPlayers"></div>
+      <button class="big-btn accent" type="button" id="bombStart">폭탄 숨기고 시작</button>
+      <p class="hint">칸 수는 인원수 × 2 · 폭탄을 누른 사람이 계산</p>
+    </div>
+
+    <div class="play" id="bombPlay" hidden>
+      <p class="bomb-turn"><span id="bombTurnLabel">지금 차례</span> <b id="bombWho">—</b></p>
+      <p class="sub bomb-info" id="bombInfo">—</p>
+      <div class="bomb-grid" id="bombGrid"></div>
+      <div class="bomb-result" id="bombResult" hidden>
+        <p class="br-kicker">💥 폭탄 터짐</p>
+        <p class="br-name" id="bombResultName">—</p>
+        <p class="br-note">오늘 계산은 이 사람!</p>
+      </div>
+      <div class="actions">
+        <button class="ghost-btn" type="button" id="bombAgain">같은 멤버로 다시</button>
+        <button class="ghost-btn" type="button" data-home>목록으로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 5. 승부차기 ══ -->
+  <section class="view game" id="view-soccer" hidden>
+    <div class="game-head">
+      <button class="to-list" type="button" data-home>← 목록</button>
+      <h2><span class="g-emoji" aria-hidden="true">⚽</span> 1:1 승부차기</h2>
+      <span class="badge hot">2명 전용</span>
+    </div>
+
+    <div class="panel setup soccer-setup" id="soccerSetup">
+      <div class="soccer-names">
+        <label><span class="label">키커</span><input type="text" id="soccerKicker" maxlength="8" placeholder="키커 이름" autocomplete="off"></label>
+        <label><span class="label">골키퍼</span><input type="text" id="soccerKeeper" maxlength="8" placeholder="골키퍼 이름" autocomplete="off"></label>
+      </div>
+      <button class="big-btn accent" type="button" id="soccerStart">승부차기 시작</button>
+      <p class="hint">키커가 막히면 키커 계산, 골이면 골키퍼 계산</p>
+    </div>
+
+    <div class="play" id="soccerPlay" hidden>
+      <p class="turn-banner" id="soccerTurn"></p>
+
+      <div class="pitch-wrap">
+        <div class="goal" id="soccerGoal">
+          <div class="goal-zone" data-zone="left"></div>
+          <div class="goal-zone" data-zone="center"></div>
+          <div class="goal-zone" data-zone="right"></div>
+          <span class="keeper" id="soccerKeeperFig">🧤</span>
+          <span class="ball" id="soccerBall">⚽</span>
+        </div>
+        <p class="pitch-label" id="soccerPitchLabel">왼쪽 · 가운데 · 오른쪽</p>
+      </div>
+
+      <div class="curtain-card" id="soccerCurtain">
+        <p class="cc-kicker">다른 사람은 화면을 보지 마세요</p>
+        <p class="cc-name" id="soccerCurtainName">—</p>
+        <p class="cc-note">준비되면 아래 버튼을 누르세요</p>
+        <button class="big-btn" type="button" id="soccerCurtainBtn" style="margin-top:12px">방향 고르기</button>
+      </div>
+
+      <div class="pick-area" id="soccerPick" hidden>
+        <p class="turn-banner" id="soccerPickTitle">—</p>
+        <div class="dirs" id="soccerDirs">
+          <button type="button" data-dir="left">왼쪽</button>
+          <button type="button" data-dir="center">가운데</button>
+          <button type="button" data-dir="right">오른쪽</button>
+        </div>
+        <div class="pass" id="soccerPassWrap" hidden>
+          <p class="note" id="soccerPassNote">선택을 숨기고 골키퍼에게 폰을 넘기세요</p>
+          <button class="big-btn" type="button" id="soccerPass">골키퍼에게 넘기기 →</button>
+        </div>
+      </div>
+
+      <div class="soccer-result" id="soccerResult" hidden>
+        <p class="sr-kicker" id="soccerResultKicker">결과</p>
+        <p class="sr-name" id="soccerResultName">—</p>
+        <p class="sr-note" id="soccerResultNote">—</p>
+      </div>
+
+      <div class="actions">
+        <button class="ghost-btn" type="button" id="soccerAgain" hidden>같은 이름으로 다시</button>
+        <button class="ghost-btn" type="button" data-home>목록으로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 6. 눈치게임 ══ -->
+  <section class="view game" id="view-nunchi" hidden>
+    <div class="game-head">
+      <button class="to-list" type="button" data-home>← 목록</button>
+      <h2><span class="g-emoji" aria-hidden="true">👁️</span> 몰래 숫자 눈치게임</h2>
+      <span class="badge">3~10명 추천</span>
+    </div>
+
+    <div class="panel setup" id="nunchiSetup">
+      <div class="stepper-row">
+        <span class="label">참가자 <b id="nunchiCount">4</b>명</span>
+        <div class="stepper">
+          <button type="button" id="nunchiMinus" aria-label="참가자 한 명 줄이기">−</button>
+          <button type="button" id="nunchiPlus" aria-label="참가자 한 명 늘리기">＋</button>
+        </div>
+      </div>
+      <div class="players" id="nunchiPlayers"></div>
+      <p class="range-note">숫자 범위 <b id="nunchiRange">1 ~ 8</b> · 같은 숫자가 겹치면 재대결</p>
+      <button class="big-btn accent" type="button" id="nunchiStart">눈치게임 시작</button>
+      <p class="hint">한 사람씩 폰을 받아 남 몰래 숫자를 고릅니다</p>
+    </div>
+
+    <div class="play" id="nunchiPlay" hidden>
+      <div class="curtain-card" id="nunchiCurtain">
+        <p class="cc-kicker" id="nunchiCurtainKicker">폰을 건네주세요</p>
+        <p class="cc-name" id="nunchiCurtainName">—</p>
+        <p class="cc-note" id="nunchiCurtainNote">다른 사람은 화면을 보지 마세요</p>
+        <button class="big-btn accent" type="button" id="nunchiCurtainBtn" style="margin-top:12px">준비됐어요</button>
+      </div>
+
+      <div id="nunchiPad" hidden>
+        <p class="nunchi-turn"><span class="nt-kicker">숫자를 고를 사람</span><br><span class="nt-name" id="nunchiPickName">—</span></p>
+        <p class="sub" style="text-align:center">1부터 <b id="nunchiPickRange">8</b>까지, 남에게 보이지 않게 하나를 누르세요</p>
+        <div class="num-grid" id="nunchiNums"></div>
+      </div>
+
+      <div id="nunchiChosen" hidden>
+        <div class="chosen-box">
+          <p class="sub">선택한 숫자</p>
+          <p class="cb-num" id="nunchiChosenNum">—</p>
+          <p class="cb-note">숫자를 기억하고, 폰을 다음 사람에게 넘기세요</p>
+          <button class="big-btn" type="button" id="nunchiPass">다음 사람에게 넘기기 →</button>
+        </div>
+      </div>
+
+      <div id="nunchiReveal" hidden>
+        <p class="nunchi-turn"><span class="nt-kicker" id="nunchiRoundTag">1라운드</span><br><span class="nt-name">동시 공개</span></p>
+        <div class="countdown" id="nunchiCountdown" style="position:static;transform:none;color:#15161d;text-shadow:none;font-size:52px;text-align:center;margin:0 0 8px"></div>
+        <ol class="reveal-list" id="nunchiList"></ol>
+        <div class="nunchi-result" id="nunchiResult" hidden>
+          <p class="nr-kicker" id="nunchiResultKicker">결과</p>
+          <p class="nr-name" id="nunchiResultName">—</p>
+          <p class="nr-note" id="nunchiResultNote">—</p>
+        </div>
+        <div class="actions" id="nunchiActions" hidden>
+          <button class="big-btn accent" type="button" id="nunchiRematch">겹친 사람끼리 재대결</button>
+          <button class="ghost-btn" type="button" id="nunchiAgain">같은 멤버로 새로 시작</button>
+          <button class="ghost-btn" type="button" data-home>목록으로</button>
+        </div>
+        <div class="actions" id="nunchiWinActions" hidden>
+          <button class="ghost-btn" type="button" id="nunchiAgain2">같은 멤버로 새로 시작</button>
+          <button class="ghost-btn" type="button" data-home>목록으로</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <nav aria-label="바닥글">
+    <a href="https://apppack.pages.dev/">앱팩 전체 앱</a>
+    <a href="https://five-sec-quiz.pages.dev/">5초 퀴즈</a>
+    <a href="https://snack-choseong-quiz.pages.dev/">초성 퀴즈</a>
+    <a href="https://villain-worldcup.pages.dev/">32강 월드컵</a>
+    <a href="/privacy/">개인정보처리방침</a>
+    <a href="/terms/">이용약관</a>
+  </nav>
+  <p>앱팩(AppPack) · 계산/내기 미니게임 · 광고가 표시될 수 있습니다.</p>
+</footer>
+
+<script src="/app.js" defer></script>
+<script>
+(function(){
+  window.addEventListener('load', function(){
+    try {
+      document.querySelectorAll('ins.adsbygoogle').forEach(function(ins){
+        if (!ins.getAttribute('data-adsbygoogle-status')) { (window.adsbygoogle = window.adsbygoogle || []).push({}); }
+      });
+    } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
